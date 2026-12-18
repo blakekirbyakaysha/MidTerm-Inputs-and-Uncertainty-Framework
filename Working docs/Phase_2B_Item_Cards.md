@@ -7,6 +7,7 @@
 Phase 2B tests a set of agreed working principles by applying them to the biggest real-world items that could change the electricity prices PLEXOS produces. Each item gets one short "card". The point is to see whether the principles work in practice and to form a first, rough view of which items matter most. Nothing here assigns probabilities, designs scenarios or changes any model.
 
 ## How to read a card
+- **Bottom line.** One or two sentences at the top of each card: what the item probably does to prices, how good the evidence is, and what we would do about it. It repeats the card's own content and adds nothing new.
 - **Group.** *Condition* means a physical or market fact (weather, demand, closures, new plant). *Behaviour* means how participants bid and operate.
 - **Persistence.** *Re-rolled each year* means it can come out differently each of the three years (weather, outage luck). *One fact for three years* means it is a single answer that holds across the whole horizon (for example, when a data centre switches on).
 - **Model issue.** A flaw or limit in how our model represents the world, as opposed to uncertainty about the world itself. Tagged as: *mistake or data problem* (check and correct), *deliberate simplification* (accept and disclose), or *settings choice* (can test alternatives).
@@ -17,6 +18,8 @@ Phase 2B tests a set of agreed working principles by applying them to the bigges
 ---
 
 ## Card 1: Data centre load
+
+**Bottom line.** Probably material for average prices in NSW and Victoria from FY28 (the second year), with an unclear effect on spreads. Evidence is strong for the existing fleet and weak for projects not yet built. Candidate: a range with odds, run as three coherent scenarios, after first checking how AEMO's flat data centre load is removed from demand.
 
 **Plain description.** The extra electricity that new and growing data centres will draw, region by region, over the next three years. Example: a Sydney campus that switches on 100 MW in one quarter and fills its halls gradually over several years.
 
@@ -78,6 +81,8 @@ Phase 2B tests a set of agreed working principles by applying them to the bigges
 
 ## Card 2: Coal outage rate and outage luck
 
+**Bottom line.** The rate is well evidenced from history. Outage luck (which units trip, and when) is probably the bigger worry for spreads inside a single run (untested). Candidate: keep the luck random and record it. Research how outage rates change with plant age and with weather, for example by tying the model's hot-day timeslices to higher outage rates. Until that evidence exists, give the forward-looking rate a wide range.
+
 **Plain description.** Coal units break down. Two separate things are uncertain:
 - **The rate.** How often a given unit trips and how long it takes to repair. This is calibrated from history, unit by unit.
 - **The luck.** Which units happen to trip, and when, in any one future. Example: a cold, windless week in Victoria. If two brown coal units trip together, evening prices spike. If none do, the same week is quiet.
@@ -103,7 +108,7 @@ Planned maintenance is a separate, fixed input taken from AEMO's published sched
 - *Not followed through:* seasonality, ageing, weather dependence, correlation between units, and the clustering and timing of big outages.
 
 **Model issues attached** (tagged by kind).
-1. Calibration matches aggregate availability but may not reproduce clustering and duration of major events: *deliberate simplification* (compare with history and disclose).
+1. Calibration matches aggregate availability but may not reproduce clustering and duration of major events: *deliberate simplification* (accept and disclose). Blake (18 December 2026): the model can't reproduce clustered large outages without a very large number of outage draws, so this is a disclosed limitation, like a market-disruption event.
 2. Constant rates, with no seasonal adjustment: *deliberate simplification* (compare with history and disclose).
 3. No seed, so a run can't be repeated exactly. The realised pattern is not recorded: *settings choice* (can test alternatives). Thomas notes recording the pattern or controlling seeds is a future consideration.
 4. Possible double counting of unavailable capacity between the MTPASA cap, the simulated outages and historical bids: *unknown*, a check for Thomas.
@@ -126,19 +131,22 @@ Planned maintenance is a separate, fixed input taken from AEMO's published sched
 
 **Candidate treatment for the next release** (a candidate only; no odds assigned).
 - *Rate:* leaning towards a range with odds. The historical evidence is strong, so the range is about forward-looking drift (ageing, emerging issues). That part has weak evidence, so the range there would be deliberately wide.
-- *Luck:* already represented by the model's randomness. The candidate treatment is to keep it random, record the realised pattern, and compare the modelled outage clustering with history and disclose it.
-- *Weather link:* record it as a missing link and don't design a fix yet. Whether PLEXOS can represent a weather-dependent outage rate is a question to check.
+- *Luck:* already represented by the model's randomness. The candidate treatment is to keep it random, record the realised pattern, and disclose that clustered large outages are not reproduced.
+- *Weather link:* record it as a missing link and don't design a fix yet. Whether PLEXOS can represent a weather-dependent outage rate is a question to check. Blake (18 December 2026): the model has hot-day timeslices that could be tied to higher outage rates.
+- *Age and weather research:* research how outage rates change with plant age and with weather, to inform the forward-looking range (Blake, 18 December 2026).
 - *Planned availability:* pin to the latest MTPASA.
 
 **Open questions for this card.**
 - How different are results between two runs that differ only in outage luck, compared with a change in the rate? *(Answerable later with purpose-built test runs. Not a prerequisite.)*
-- Does the modelled clustering of large outages resemble history? *(Blake or Thomas)*
+- Does the modelled clustering of large outages resemble history? Answered 18 December 2026: not reproducible without a very large number of draws, so it is a disclosed limitation.
 - Is there double counting between MTPASA caps, simulated outages and bids? *(Thomas)*
 - Is there any known evidence on ageing or emerging unit problems that should move the rate? *(Blake)*
 
 ---
 
 ## Card 3: Thermal plant retirement timing (coal and gas)
+
+**Bottom line.** Late closures matter most for Yallourn W and the four South Australian gas plants, which close inside the model window. Gladstone and Eraring close so near the end that an extension barely changes the forecast. Candidate: an extension in months with odds for each length, mostly later than planned. Evidence on how likely and how long is weak, and views on a Yallourn W extension are likely to differ, so it may need a panel decision.
 
 **Plain description.** The date each large thermal plant permanently closes. Example: Yallourn W closes on 1 July 2028, at the start of winter, taking 1,600 MW of Victorian supply out. If its owner kept it open through another winter, the evening supply would stay in the market for months longer. The closed inventory notes that major coal closures have been delayed before.
 
@@ -174,11 +182,11 @@ Points that stand out:
 
 **Where it touches PLEXOS, and what is followed through.**
 - *Followed through:* each retirement is set at individual-unit level by setting the unit's count to zero at the date (confirmed for coal in the inventory). Capacity disappears from that date. I have assumed gas plants are handled the same way, and this is unconfirmed.
-- *Unknown:* how the MTPASA availability cap, which covers 36 months, lines up with the retirement dates.
+- *Answered (Blake, 18 December 2026):* the retirement date, set by setting the unit count to zero, overrides the MTPASA availability cap.
 - *Not followed through:* any wind-down before closure (the unit goes from full to zero), mothballing, and any response by other bidders.
 
 **Model issues attached** (tagged by kind).
-1. Other generators' bids unchanged after a closure: *unknown*, to check with Thomas. It may be a *deliberate simplification* (accept and disclose) if confirmed.
+1. Other generators' bids unchanged after a closure: *unknown*, to check with Thomas. It may be a *deliberate simplification* (accept and disclose) if confirmed. Repo analysis (unverified, 18 December 2026): nothing in the pipeline responds to closures.
 2. A unit goes from full to zero at one date: *deliberate simplification* (accept and disclose).
 3. The process for reviewing major units' dates by hand isn't documented: a process gap, not a model issue.
 
@@ -205,15 +213,18 @@ Points that stand out:
 - The ranges matter most for Yallourn W and the four SA gas plants that close inside the window. Gladstone and Eraring matter little for the forecast because they close so late. Dry Creek GT has no effect inside the window.
 - *Bids after closure and SA low-wind bidding:* check with Thomas first. They sit underneath any retirement treatment.
 - *Link to replacement projects:* record it as a missing link and don't design a fix.
+- *Yallourn W:* views on an extension are likely to differ, so it may need a panel decision (Blake, 18 December 2026). The agreed panel procedure covers only the data centre scenario weights, so this would widen it.
 
 **Open questions for this card.**
-- Is bid behaviour for other generators adjusted when a plant closes, and is the SA low-wind adjustment applied in production? *(Thomas)*
-- How do MTPASA availability caps line up with retirement dates, for coal and for gas? *(Thomas)*
+- Is the SA low-wind bidding adjustment applied in production? It is defined but not called in the inspected code (repo analysis, unverified). The Victorian one is live (Blake, 18 December 2026). *(Thomas)*
+- How do MTPASA availability caps line up with retirement dates? Answered, see above.
 - What is the source of the gas closure dates (AEMO or owner statements)? *(Blake)*
 
 ---
 
 ## Card 4: Weather years (including the missing hydro link)
+
+**Bottom line.** Weather is probably one of the largest sources of variation in the model today. Two things to settle: use the matching hydro inflows for each weather year (a data problem), and decide with Thomas whether to draw a weather year for each forecast year instead of repeating one for all three. Candidate: a range with odds.
 
 **Plain description.** The weather in each forecast year decides how much wind and sun there is and how high demand goes. Example: a cold, windless week in Victoria in July pushes demand up just as wind output drops, so evening prices spike. A mild, windy week does the opposite. We can't know which kind of weather each future year brings.
 
@@ -257,7 +268,7 @@ Points that stand out:
 | Whether history reflects the future climate | None recorded | Unknown |
 
 **Rough effect on prices (qualitative only; no numbers assigned).**
-- *Spreads and average price:* weather is probably the largest source of variation the model has today. The Project Context document says demand and renewable traces account for much of the variation between simulations. A windy, mild year and a still, hot year can differ a lot in evening and overnight prices, and in how often prices spike.
+- *Spreads and average price:* weather is probably one of the largest sources of variation the model has today. The Project Context document says demand and renewable traces account for much of the variation between simulations. A windy, mild year and a still, hot year can differ a lot in evening and overnight prices, and in how often prices spike.
 - *Repeating one year three times* likely exaggerates how long a good or bad run lasts. Three bad years in a row is rarer than one bad year, so the model's results for three-year totals may be too wide or too narrow, depending on the question. *(My interpretation, not tested.)*
 - *Missing hydro link:* the inflows may be too high or too low for the chosen weather year. In a dry year the model likely understates prices in hydro-heavy regions such as Tasmania, and in Victoria and NSW through Snowy. *(My interpretation, not tested.)*
 - With one run per weather year, weather effects and outage luck can't be separated in the legacy scenario-based v1.57 run (pre-framework, possibly not final). No numbers from it are used here.
@@ -269,13 +280,15 @@ Points that stand out:
 - *Other missing links* (outage rates, data centre load): record them and don't design a fix.
 
 **Open questions for this card.**
-- How and why were the ten years chosen, and where is that written down? *(Thomas)*
+- How and why were the ten years chosen, and where is that written down? Answered: chosen from experience as having the most interesting periods and deviations, with no further justification (Thomas, as relayed by Blake, 18 December 2026; addendum TB4a).
 - Should the ENSO state be recorded as part of the weather-year choice? *(for the later methodology step)*
-- Does the hydro fix work cleanly with the existing inflow inputs and the storage settings (end effects, decomposition)? *(Thomas)*
+- Does the hydro fix work cleanly with the existing inflow inputs and the storage settings (end effects, decomposition)? Answered (Blake, 18 December 2026): yes, it would work cleanly.
 
 ---
 
 ## Card 5: Transmission commissioning timing
+
+**Bottom line.** A late project most likely raises prices in the region it relieves, with an unclear effect on spreads. It matters mainly for HumeLink and the first Victorian project, and little for the Moorabool project, which is in service for about a month. Check how the model handles its constraint equations after a project commissions before choosing a timing range. Candidate: an extension in months with odds, mostly later.
 
 **Plain description.** The date a new transmission line or upgrade starts carrying more power. Example: HumeLink enters service six months late. For those months the NSW network can't move power as the model assumes, so evening prices in NSW stay higher than the model shows. Governance v0.2 also names VNI West and the Western Renewables Link as key projects whose timing is uncertain. Blake confirms they are important but currently fall outside the model horizon.
 
@@ -340,18 +353,20 @@ What the list shows:
 - Direction is mostly later than planned (Blake). Earlier delivery is a small tail, and is left out unless evidence changes.
 - Each date can be extended by any number of months, with a probability for each length, the same as plant closures (Blake's choice). Odds are set in the later methodology step (2C). Not decided here.
 - The ranges matter most for HumeLink and the early Victorian project. The Moorabool project matters little, and VNI West and the Western Renewables Link are outside the window.
-- *Constraint equations:* check how the model handles them after a project commissions, before choosing any treatment. This sits underneath any timing range.
+- *Constraint equations:* the model doesn't revise them after a project commissions, and there is no established approach (inventory). Any fix sits underneath any timing range.
 - *Link to generation and storage dates:* record it as a missing link and don't design a fix.
 
 **Open questions for this card.**
-- Which interconnector or REZ limits does each project change in the model, and does the model represent staged commissioning? *(Thomas or Blake)*
+- Which interconnector or REZ limits does each project change in the model, and does the model represent staged commissioning? Not needed for the framework now (Blake, 18 December 2026). It is detail for the design phase, when the timing ranges are built.
 - What does "Latrobe Valley modified parallel mode" change? *(Blake)*
-- How are the MMS constraint equations handled when a project commissions? *(Thomas)*
+- How are the MMS constraint equations handled when a project commissions? Answered: not handled today, and there is no established approach (inventory, T2).
 - When does the move to AEMO's Transmission Augmentation Information happen? *(Blake)*
 
 ---
 
 ## Card 6: New project start dates (generation and storage)
+
+**Bottom line.** Battery start dates are probably the biggest driver of regional spreads of any item so far (untested): more and earlier batteries narrow spreads. Candidate: one delay range per technology plus separate ranges for the biggest projects (to be named), mostly later than planned. Evidence on delays is weak.
 
 **Plain description.** The date a new wind farm, solar farm, battery or other plant starts operating in the model. Example: a large battery in Victoria is due in March 2028 and actually switches on in September. For those six months the model has more evening capacity than the market does, which pushes modelled prices down and narrows modelled spreads. Governance v0.2 names Snowy 2.0 as a key project with uncertain timing. Whether it falls inside the model horizon is not stated here.
 
@@ -411,15 +426,21 @@ What the list shows:
 **Open questions for this card.**
 - Which projects count as "big" and get their own range? *(Blake, to be named later)*
 - Is the three to six month delay a reasonable starting range for each technology? *(for the later methodology step)*
-- Do commissioning dates in the model show a pattern of being too optimistic compared with past outcomes? *(Blake or Thomas)*
+- Do commissioning dates in the model show a pattern of being too optimistic compared with past outcomes? An area of research, not a question: covered by the later "compile past delay records" task (Blake, 18 December 2026).
 
 ---
 
 ## Card 7: Historical bidding and its pipeline
 
+**Bottom line.** Mostly a model issue, not a real-world item. First find out which bidding pipeline is live, then fix faults or disclose them. Bids probably shape spreads strongly, but nothing is known about how real bidding will change. A named "what if" on tighter-market bidding only if evidence is found.
+
 **Plain description.** Every generator offers its output to the market in up to ten price bands. The model does not work out bids from fuel costs. It takes how generators actually bid in the past, averages that, and replays it into 2027–2029. *Illustration only:* a Victorian gas plant has often offered a third of its capacity at a very high price on still evenings. The model replays that habit. If two coal units have closed by 2028 and the plant would now bid even higher, the model cannot know.
 
 **Group.** Real-world behaviour: how participants offer, reacting to market conditions. Separately, the *process* that turns history into model inputs has model issues (below).
+
+**Real-world part and model part.**
+- *Real-world part (what generators will actually do).* How offers change as the market changes: after a closure, with more batteries, in a low-wind evening. Nothing is recorded on how bids moved after past closures, so evidence is unknown, and the direction of any drift is unclear (Blake). Candidate: a named "what if" on tighter-market bidding, moving to a range with odds only if evidence from past closures is found.
+- *Model part (how our model replays history).* Which bidding pipeline is live; quantities from one year and prices from a few months; averaging that blurs rare high offers; oversubscribed bid ladders such as Millmerran; possible double counting against outages; the running-cost netting (deliberate, so bids are purely historical); and the undocumented process. Tags are on the "Model issues attached" list below. No odds. Candidate: check and fix, or compare with history and disclose. This comes first.
 
 **Persistence.** *One fact for the three years* (Blake's choice, 17 December 2026). The model reuses one historical profile for every future year (confirmed in the inspected scripts; production use unverified). Real behaviour could drift as the market changes. How bids react to closures and new supply is recorded as a link to the other cards, not as separate random draws each year.
 
@@ -439,8 +460,9 @@ What the list shows:
 - *Adjustments* (conflicting accounts):
   - Thomas says the Victorian low-wind gas adjustment is the only current one (others were experiments).
   - The code also has hard-coded changes for non-baseload thermal, hydro, gas and coal.
-  - The Victorian low-wind adjustment writes a separate file. Whether the model reads that file is unverified.
-  - An SA low-wind adjustment is defined but never called.
+  - The Victorian low-wind adjustment is live (Blake, 18 December 2026). The repo analysis (unverified) reports that it writes a separate file and adds the moved quantity twice, giving offered MW of 1.42 to 1.50 times nameplate in that file. Whether that reaches the model is a check for Blake.
+  - An SA low-wind adjustment is defined but never called (repo analysis, unverified).
+  - The repo analysis (unverified) says the fixed adjustments do run in the inspected code. The gas redistribution has no category filter, so it also runs on hydro and coal rows.
 
 **Links to other items.**
 - *Plant retirement (Card 3):* when a plant closes, other bids do not change (inspected code, unverified). Missing link.
@@ -456,15 +478,16 @@ What the list shows:
 - *Not followed through:* any response to closures, new plant, weather (beyond the Victorian case), congestion or fuel scarcity. Also year-to-year drift, and rebidding within a day.
 
 **Model issues attached** (tagged by kind).
-1. Which pipeline and notebook version is production, and which adjustments run: *unknown* (verify with Thomas).
+1. Which pipeline and notebook version is production, and which adjustments run: *unknown* (a check for Blake: which files the PLEXOS data-file objects point to, and whether their hashes match the notebook folders).
 2. Quantities from one year, prices from a few months: *settings choice* (can test alternatives) if intended, *mistake or data problem* if not. *Unknown.*
 3. Replaying one profile with no response to conditions: *deliberate simplification* (accept and disclose). This tag is my proposal.
 4. Averaging 5-minute bids to month-by-half-hour averages likely blurs rare high-price offers into mild averages (my interpretation): *deliberate simplification*. Compare with history.
-5. Millmerran's saved ladders sum to about four times its capacity. Trimming from the top band may make offers look cheap. Other oversubscribed units may be the same: *mistake or data problem* (check and correct). Unverified.
-6. SRMC subtraction versus "fuel costs don't drive bids": *unknown*, to reconcile.
-7. Possible double counting of unavailable capacity against the MTPASA caps and simulated outages: *unknown*.
-8. SA low-wind adjustment defined but not called, and the Victorian file's use unverified: *unknown*. It becomes a *mistake or data problem* if it was meant to apply.
+5. Millmerran's saved ladders sum to about four times its capacity. Trimming from the top band may make offers look cheap. Other oversubscribed units may be the same: *mistake or data problem* (check and correct). Unverified. Blake (18 December 2026) sees the ladders as fine in the data. Not verified.
+6. Running cost is subtracted from the bids, then PLEXOS adds its own back, so the two net out and bids are purely historical (Blake, 18 December 2026): *deliberate simplification* (accept and disclose). Whether fuel prices should influence offers is a design question for consideration (see the Thomas list).
+7. Possible double counting of unavailable capacity against the MTPASA caps and simulated outages: *unknown*. Repo analysis (unverified): quantities are not normalised and outage periods are not excluded. Blake notes generators use `MAXAVAIL` and the sum of their bid bands inconsistently. A check.
+8. SA low-wind adjustment defined but not called (repo analysis, unverified): *unknown*. The Victorian adjustment is live (Blake). A *mistake or data problem* if the SA one was meant to apply, or if the reported double-add is real.
 9. The process and manual overrides are not documented: a process gap, not a model issue.
+10. Technical versus economic minimum stable load for coal: *unknown*, an area of investigation (Blake, 18 December 2026). The versioned notebooks contain a coal MSL fix and "economic" coal files, and the newest root files have none.
 
 **Evidence and its quality.**
 
@@ -472,7 +495,7 @@ What the list shows:
 |---|---|---|
 | What generators actually offered | AEMO market data (NEMPoint) | Strong data |
 | Whether one year of quantities and a few months of prices represent 2027–29 | Reference windows from the inspected notebooks | Weak to moderate (my interpretation) |
-| Which pipeline and adjustments are live | Blake's code reading, Thomas's statement | Unverified, and the two accounts conflict |
+| Which pipeline and adjustments are live | Blake's code reading, Thomas's statement | Mostly unverified. The Victorian adjustment is live (Blake, 18 December 2026), and the two accounts conflict on the rest |
 | How bids change when the market tightens | None recorded | Unknown |
 | Average bid MW against capacity | Blake's check of saved outputs | Moderate for averages only |
 
@@ -484,20 +507,27 @@ What the list shows:
 - *Importance:* unknown. The legacy scenario-based v1.57 run (pre-framework, possibly not final) bundled bidding with outage rates and load, so it cannot separate it.
 
 **Candidate treatment for the next release** (a candidate only; no odds assigned). Blake chose a two-part approach on 17 December 2026.
-- *Model issues first.* Identify the production pipeline, check the oversubscribed ladders, check double counting, and confirm which adjustments run. Fix, or compare with history and disclose.
+- *Model issues first.* Identify the production pipeline, check the oversubscribed ladders, check double counting (including how generators use `MAXAVAIL` and the sum of bid bands), and confirm which adjustments run. Fix, or compare with history and disclose.
+- *Fuel prices and offers.* Whether fuel prices should influence offers is a design question for consideration (see the Thomas list).
 - *Reference window.* Test an alternative historical period and disclose the choice.
 - *Real-world behaviour change.* PLEXOS can represent it, because bid bands are inputs. Under the weak-evidence rule the candidate is a named "what if" (for example tighter-market bidding), moving to a range with odds only if evidence of how bids changed after past closures can be found.
 - *Missing links* (closures, new supply, weather): record them and don't design a fix.
 
-**Open questions.** *To Thomas:* which pipeline and notebook are production; which adjustments are executed and read by PLEXOS; reconciling "only the Victorian adjustment" with the other hard-coded functions; why quantity and price windows differ; Millmerran and other oversubscribed units; double counting against MTPASA and outages; SRMC handling.
+**Open questions.** See "Questions for Thomas (one list)" at the end of this file. Still for Thomas: why quantities come from 2025 and prices from July to October 2026. Checks for Blake: which pipeline is live, the Victorian double-add, and `MAXAVAIL` against bid bands. Answered on 18 December 2026: the Victorian adjustment is live; running cost is netted out (bids purely historical); Millmerran looks fine in the data (not verified).
 
 ---
 
 ## Card 8: Battery behaviour and how PLEXOS represents it
 
+**Bottom line.** Mostly a model issue. How PLEXOS operates batteries probably matters for spreads more than any other behaviour item, and whether the settings are right is unverified. First Blake's cycle-cap check and Thomas's January investigation, then test alternative operating costs and disclose. A real-world "what if" only once there is evidence.
+
 **Plain description.** In the model, batteries are not given historical bid bands. PLEXOS decides when each battery charges and discharges, within a set of costs and limits. Real batteries are run by traders who bid, rebid and also sell grid-stability services (FCAS). *Illustration only:* a 4-hour battery in South Australia. The model charges it in the cheapest hours and discharges it in the dearest, subject to its settings. A real owner might hold charge back for a spike that doesn't come, or sell it to the stability market instead. The prices the model produces depend heavily on how battery behaviour is set up. Akaysha's own batteries are later dispatched against that price series.
 
 **Group.** Real-world behaviour: how the battery fleet will actually be operated. It is mixed with model issues, because most of what the model does today comes from settings and a linear-model limit, not from observed behaviour.
+
+**Real-world part and model part.**
+- *Real-world part (how the real battery fleet will be run).* Trader strategy, rebidding and the trade-off with stability-market (FCAS) earnings. Nothing is recorded on how real batteries behave, so evidence is unknown. Blake's view that modelled batteries are probably more eager than real ones is recorded as a belief, untested. Candidate: a named "what if" only once there is evidence to build it on.
+- *Model part (how PLEXOS runs batteries today).* The $40 and $50 testing costs, cycle caps whose effect is unverified, the simultaneous charge and discharge setting that doesn't work in a linear model, no rebidding or FCAS, degradation applied to MWh only, Thomas's broader battery problems, and the optimisation's look-ahead (four hours into the next day, each day run in one step). Tags are on the "Model issues attached" list below. No odds. Candidate: Blake's cycle-cap check and Thomas's January investigation first, then test alternative operating costs and disclose.
 
 **Persistence.** *One fact for the three years* for the operating style (my interpretation; Blake did not object). The *amount* of battery capacity grows over the horizon (Card 6), so the effect on prices grows even if the style stays fixed.
 
@@ -525,7 +555,7 @@ What the list shows:
 **Where it touches PLEXOS, and what is followed through.**
 - *Followed through:* capacity, efficiency, charge limits, VOM costs, cycle caps (effectiveness unverified) and degradation of MWh.
 - *Not followed through:* any real trader behaviour such as rebidding, strategy or FCAS trade-offs. Also unit commitment, and the simultaneous charge/discharge prevention.
-- *Unknown:* whether the model's day-ahead view means perfect foresight of prices. The documents don't say, so it goes to Thomas.
+- *Answered in part (Blake, 18 December 2026):* the model looks four hours into the next day only, and each day is run in one step. My interpretation is that batteries see the whole day's prices plus four hours, which could make them more eager (untested). This is an area of investigation.
 
 **Model issues attached** (tagged by kind).
 1. $40 and $50 adopted for testing: *settings choice* (can test alternatives). They probably decide how big a spread must be before a battery will cycle (my interpretation).
@@ -548,7 +578,7 @@ What the list shows:
 | Degradation and efficiency values | Source not stated | Unknown |
 
 **Rough effect on prices (qualitative only; no numbers assigned).**
-- *Regional spreads:* this probably matters more than any other behaviour item. Batteries directly shrink the gap between the midday low and the evening peak. **Blake's view (untested): modelled batteries are probably more eager than real ones, so modelled spreads are probably too narrow.** Forces the other way: the $40 and $50 costs and the cycle caps make modelled batteries more reluctant, and whether the model sees prices ahead of time is unknown. A spread that is too narrow here would carry into the later revenue step (out of scope).
+- *Regional spreads:* this probably matters more than any other behaviour item. Batteries directly shrink the gap between the midday low and the evening peak. **Blake's view (untested): modelled batteries are probably more eager than real ones, so modelled spreads are probably too narrow.** Forces the other way: the $40 and $50 costs and the cycle caps make modelled batteries more reluctant, and, separately, the model's look-ahead (four hours into the next day, each day run in one step) may make batteries more eager (my interpretation, untested). A spread that is too narrow here would carry into the later revenue step (out of scope).
 - *Average price:* a smaller effect. Moving energy from midday to evening mostly reshapes the day.
 - *Importance:* unknown. The legacy scenario-based v1.57 run (pre-framework, possibly not final) cannot isolate it.
 
@@ -556,6 +586,48 @@ What the list shows:
 - *Parts PLEXOS can't represent* (rebidding, trader strategy, FCAS trade-offs, unit commitment) are model issues, disclosed. Under the weak-evidence rule they are not "what ifs".
 - *Operating costs.* A settings choice (Blake's choice): replace the testing values with a justified basis once Thomas explains, or run at alternative values and disclose. Calibration to history was offered and not chosen.
 - *Order:* Thomas's January investigation and Blake's cycle-cap check come first, because they sit underneath everything else.
+- *Look-ahead.* Investigate how the within-day look-ahead affects battery dispatch and modelled spreads (Blake, 18 December 2026).
 - *Real-world part.* A named "what if" on real battery behaviour only once there is evidence to build it on.
 
-**Open questions.** *To Thomas:* his broader battery problems; why $40 and $50; what the optimisation sees ahead; whether the three-block medium-term setting affects battery dispatch; efficiency and degradation sources. *To Blake:* cycle-cap check results; what observation lies behind the view that modelled batteries are too eager.
+**Open questions.** *To Thomas:* see "Questions for Thomas (one list)" (his broader battery problems; why $40 and $50). *Areas of investigation (Blake):* the look-ahead; whether the three-block medium-term setting affects battery dispatch. *To Blake:* cycle-cap check results; what observation lies behind the view that modelled batteries are too eager.
+
+---
+
+## Questions for Thomas (one list)
+
+**Purpose.** One place for the questions the item cards put to Thomas, so he can answer them together. Compiled on 18 December 2026 and trimmed after Blake's review the same day. Some answers come from an unverified LLM analysis of the bidding repo (reported by Blake, 18 December), marked "repo analysis". Questions answered, or better treated as checks or research, are listed at the end and are not for Thomas.
+
+**Questions** (Cards 2, 4, 7 and 8)
+1. *Is it intended that quantities come from 2025 and prices from July to October 2026?* A 2025 quantity at a given band may be paired with a 2026 price at that band, which matters if a unit restructured its ladder. Two units (TORRB1 and WKIEWA2) have quantities but no prices and are silently dropped. (Card 7)
+2. *Hot-day timeslices and outage rates.* How are the model's hot-day timeslices defined, and could forced-outage rates be tied to them? New on 18 December 2026, raised by Blake, not yet put to Thomas. (Card 2)
+3. *What are the "broader battery-model problems"?* The addendum (TB11) records Thomas's response on 16 December that there are problems cycle limits don't fix, to be investigated in January. What are they, and how do they affect dispatch? (Card 8)
+4. *Why $40 to charge and $50 to discharge?* What are the basis and units, and how do they interact with round-trip efficiency? They were adopted for testing, not calibrated. (Card 8)
+
+**For discussion, not questions of fact**
+5. *Should each forecast year draw its own weather year,* instead of one year repeated three times? This is Blake's choice, flagged for discussion. (Card 4)
+6. *Should fuel prices influence offers?* Today offers are purely historical. The forward running cost is backed out of the bids, so PLEXOS adding it back nets out, and the fuel price path has no effect on offers. Real-world gas generators do re-price when gas moves. For illustration only: at a heat rate of 10 GJ per MWh, a $3 per GJ rise adds about $30 per MWh to a gas unit's running cost. (Card 7)
+
+**Checks for Blake, not Thomas**
+- Which files do the PLEXOS data-file objects point to, and do their hashes match the notebook folders? This settles which bidding pipeline is live. The repo analysis found that the root price inputs (November) and root bid-band outputs (June) come from different runs.
+- The Victorian low-wind adjustment is live. The repo analysis reports it adds the moved quantity twice. Is that real, and does it reach the model?
+- Generators use `MAXAVAIL` and the sum of their bid bands inconsistently to signal availability (Blake). Check how each generator uses them, since this decides whether averaged bids carry past outages.
+- Is the running cost subtracted from the bids taken from the PLEXOS inputs in every forecast year, or is it one static value? The netting is exact only if it follows the model's path.
+- The cycle-cap check, as already planned.
+
+**Areas of investigation, not questions** (Blake, 18 December 2026)
+- *Battery look-ahead.* The model looks four hours into the next day only, and each day is run in one step. My interpretation is that batteries see the whole day's prices, which could make them more eager and narrow modelled spreads. Untested. (Card 8)
+- *Minimum stable load.* Technical versus economic MSL for coal. The inventory raises it and the addendum has Blake investigating it. The versioned notebooks contain a coal MSL fix and "economic" coal files, and the newest root files have none. (Cards 2 and 7)
+- *Outage rate against plant age and weather.* Research whether forced-outage rates rise with age or hot weather. (Card 2)
+- *Past delays.* Whether commissioning dates run too optimistic is covered by the later "compile past delay records" research task. (Cards 3, 5 and 6)
+
+**Answered, or decided, since compiled**
+- *Clustered coal outages:* the model can't reproduce them without a very large number of outage draws, so they are a disclosed limitation (Blake).
+- *Victorian low-wind gas adjustment:* live (Blake, confirmed).
+- *Running cost in the bids:* the figure comes from the PLEXOS inputs, and the forward running cost is backed out of the bids so it nets out. Bids are purely historical (Blake). The inventory's fuel statement stands.
+- *Ten weather years:* chosen from experience as having the most interesting periods and deviations, with no further justification (Thomas, as relayed by Blake). Recorded in the addendum (TB4a).
+- *Hydro matched to weather year:* it would work cleanly (Blake).
+- *Retirement dates against availability caps:* the unit-set-to-zero date overrides the cap (Blake).
+- *Constraint equations after a project commissions:* not handled today (inventory, T2).
+- *Millmerran ladders:* Blake sees them as fine in the data. Not verified.
+- *Closures and new supply changing other bids:* nothing responds, on the repo analysis. Unverified, and it depends on which pipeline is live.
+- *Bids normalised, outage periods excluded:* no to both, on the repo analysis (unverified).

@@ -33,7 +33,7 @@ How to read the columns. **Kind:** shared cause, knock-on, behaviour reacting to
 | 7 | Plant near closure, so more outages or an early closure (Cards 3, 2) | Knock-on | Unknown | Unclear | **No** (no ageing adjustment, confirmed) | Weak |
 | 8 | Market conditions (closures, new supply, data centre load, congestion), so other generators' bids change (Cards 3, 6, 1, 5 to 7) | Behaviour reacting | Unknown | Add when the market tightens. Unclear when it loosens | **No** (inspected scripts; production use unverified) | Unknown |
 | 9 | Battery start dates, other generators' bids and battery operation, together setting spreads (Cards 6, 7, 8) | Behaviour reacting, plus shared price effect | Closely | Mostly **add** on spreads: more and earlier batteries, and more eager operation, both narrow spreads. Bids may push the other way | **Partly.** All batteries sit in one model and share the price (my read). Missing: trader reaction and stability-market (FCAS) trade-offs | Weak |
-| 10 | Weather and bids (Cards 4, 7) | Behaviour reacting | Partly (Victoria only known) | Add. Low wind with higher bids gives sharper evening spikes | **Partly.** Victorian low-wind gas adjustment only, production use unverified. SA version defined but not called | Weak |
+| 10 | Weather and bids (Cards 4, 7) | Behaviour reacting | Partly (Victoria only known) | Add. Low wind with higher bids gives sharper evening spikes | **Partly.** Victorian low-wind gas adjustment only, confirmed live (Blake, 18 December 2026). The SA version is defined but not called (repo analysis, unverified) | Weak |
 | 11 | Coal units' outages cluster, for example shared fuel or cooling problems (Card 2) | Within one item | Partly | Add. Clustered trips spike prices more than independent ones | **No** (confirmed) | Unknown |
 
 **Why each row exists, and sources**
@@ -46,7 +46,7 @@ How to read the columns. **Kind:** shared cause, knock-on, behaviour reacting to
 - **7:** Card 2 (confirmed: no ageing adjustment). The effect on closure is my read. **Note (Blake, 18 December 2026):** this can be tested against the history of past end-of-life coal closures in the NEM (did outage rates rise before closure?). If done, the evidence grade could move off weak.
 - **8:** Card 3 (bids unchanged after a closure, inspected scripts) and Card 7 (no evidence on how bids change when the market tightens).
 - **9:** The 2B review caveat that Cards 6, 7 and 8 interact. Card 8 records Blake's untested view that modelled batteries are probably more eager than real ones.
-- **10:** Inventory CC-B1 (Blake's understanding, not an audit); Card 3 for the SA adjustment.
+- **10:** Inventory CC-B1 (Blake's understanding, not an audit); Card 3 for the SA adjustment. **Update (Blake, 18 December 2026):** the Victorian adjustment is confirmed live.
 - **11:** Confirmed limitation (Card 2).
 
 **Links inside one item that the design already handles (not register rows)**
@@ -133,5 +133,5 @@ Under the proposed (not yet confirmed) overall-grade rule in `Phase_2C_Evidence_
 **Gaps.** Which major projects depend on which line (Blake; the list of major projects is still to be named). Past delay records (the later research task). The finalised data centre deck. How policy (for example, a requirement for data centres to bring their own energy) interacts with delayed supply and data centre growth: needs more thought, not designed here.
 
 ## Not decided here
-- How linked items are drawn together (design phase). Any odds. The data centre expert panel. Governance 4.5 amendment wording.
+- How linked items are drawn together (design phase). Any odds. The data centre expert panel. Governance 4.5 amendment wording (no longer planned; see the 18 December 2026 decision log).
 - Whether the rules in section 2 go to the assumptions forum, and in what form (Blake).
