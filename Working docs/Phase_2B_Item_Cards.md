@@ -593,6 +593,139 @@ What the list shows:
 
 ---
 
+## Card 9: Demand level (annual energy by region)
+
+**Bottom line.** Probably material for average prices in every region, because the model builds no new supply if demand comes in higher or lower than forecast. The effect on spreads is unclear and depends on which hours of the day the demand change lands in. Today the model carries one AEMO-based level with no range, and that level was never checked against recent actual demand. Candidate: first compare it with actuals, then use a range with odds, kept separate from weather.
+
+**Plain description.** How much electricity each region uses in a year, before any question of when in the day it is used. Example: NSW's adjusted demand for the second forecast year is 3% above or below what actually happens. That could come from a large industrial load closing, slower electric vehicle (EV) uptake, or a weak economy.
+
+**Group.** Real-world condition. *(My interpretation.)* Part of the uncertainty is the market and the economy. Part is how well AEMO's forecast predicts them.
+
+**Persistence.** One fact for the three years. It is a single path that holds, not something re-rolled each year like weather. *(My interpretation.)*
+
+**What the model does today** (confirmed, inventory D1 and DC-1).
+- Demand starts from AEMO's Step Change demand traces, one per historical weather year.
+- Akaysha backs out the behind-the-meter (BTM) batteries and the data centres AEMO assumed, and puts in its own data centre load.
+- The adjusted trace is what PLEXOS uses. Its annual energy can differ from AEMO's.
+- EV uptake, electrification and most other demand changes sit inside AEMO's baseline (inventory D5 to D7). They are not separate inputs.
+- The inventory did not check the adjusted annual energy and deferred it to this methodology work (DC-4).
+- The working template lists "underlying annual energy and growth" as not separately identified, and flags the missing growth uncertainty as a critical open gap (I03, Q02). Those ratings are provisional.
+
+**Links to other items.**
+- *Weather (Card 4)* (confirmed): each trace carries a year's weather and a level together. A level uncertainty shifts the whole set. It must stay separate from the weather-year spread or the same variation is counted twice.
+- *Data centres (Card 1)*: they are part of the level. The AEMO piece removed and the Akaysha piece added must net sensibly.
+- *Shape and consumer energy resources (CER) (Card 10, to come)*: a level change also moves shape if it is applied by scaling the whole trace. How to apply it is an open design point (workbook "scale/rebuild").
+- *New project timing (Card 6)* (my interpretation): lower demand makes extra batteries bite harder on spreads, so the two interact.
+- *EV and electrification* (confirmed): embedded in AEMO. If we vary them, we must remove the matching baseline piece, or we double count.
+
+**Where it touches PLEXOS.** It flows straight into the demand trace. The forecast includes known projects only and no economic build (confirmed, project context). So if demand differs, no extra supply responds. *(My interpretation: this makes average prices more sensitive to level than a real market would be over a longer horizon.)*
+
+**Model issues attached.**
+1. The adjusted trace's annual energy has not been compared with AEMO's own or with recent actual demand by region (*unknown*). If it is off, that is a *mistake or data problem* (correct it). No odds.
+2. The removal of AEMO's embedded pieces is approximate (inventory DC-2, DC-3). This is shared with Cards 1 and 10. Tag: *deliberate simplification* if it proves adequate.
+3. Using Step Change as the central view is a *settings choice*. AEMO publishes other scenarios, which could be a named "what if".
+
+**Evidence and its quality.**
+
+| Part | Evidence | Quality |
+|---|---|---|
+| Recent actual demand by region | AEMO published history | Strong, but not yet compared with the model |
+| AEMO's forward path | Published and documented | Moderate. How accurate AEMO's past forecasts were is *unknown* |
+| EV and electrification departures | Nothing recorded in our sources | Unknown |
+| Industrial closures and large loads | Case by case, project intelligence | Weak to moderate |
+| An Akaysha view on growth | The template names "internal market view" as a source. I could not find it recorded anywhere else. | Unknown |
+
+**Rough effect on prices** (qualitative only, no numbers assigned).
+- *Average price:* higher demand most likely lifts it in that region and lower demand lowers it. Probably material in every region. *(Untested.)*
+- *Regional spreads:* unclear. Governance says low demand affects negative-price frequency, curtailment and spreads. If the change lands mostly at midday, it could widen the spread. If it lands in the evening, it could narrow it. Flat industrial load does neither cleanly.
+- *Importance:* Blake's view is that demand level and shape together are probably the largest influence on spreads (untested). This card covers level only. The shape part sits on Card 10.
+
+**Candidate treatment** (a candidate only, no odds assigned).
+- Check model issue 1 first: compare the adjusted trace's energy with recent actuals by region.
+- Then a range with odds on annual energy per region, as one linked path. The centre is AEMO's level. The width comes from evidence on past forecast error, if we can find it, and is wide where we can't.
+- Hold weather separate.
+- Fallback: named "what if" cases for a large industrial closure or a different AEMO scenario.
+- How odds are set belongs to the later methodology step.
+
+**Open questions for this card.**
+- Which probability-of-exceedance (POE) level do the traces represent? Governance names 10/50/90, but the inventory doesn't say. Workbook Q01 asks whether POE is about peaks, weather shape or annual demand. *(Blake or Thomas)*
+- Does Akaysha hold its own view on demand growth, or is AEMO the central view? *(Blake)*
+- Research task: compare AEMO's past annual-energy forecasts with outcomes, by region. *(Later)*
+
+---
+
+## Card 11: Hydro starting levels and storage handling
+
+**Bottom line.** Mostly a model issue, plus one measurable fact: how full the dams are at the forecast start. The model returns the dams to that starting level at the end of every year (Recycle). So the starting level is imposed three times, not once, and the model can't run the dams down or fill them over three years. Hydro also uses historical bids, and how those interact with the year-long water plan is not understood. Candidates: pin the starting level to the best measured figure, and test a 3-year plan in place of year-by-year plans. Investigate the bid interaction before choosing a treatment. Snowy 2.0 is outside the horizon today, but it is very important for later releases. Inflows by weather year are covered on Card 4.
+
+**Plain description.** Two things.
+- *Starting level:* how much water the hydro dams hold on day one.
+- *Water handling:* the model's rules for using that water over the horizon.
+
+Example: Tasmania's dams start 30% fuller than the model assumes. Hydro can then run harder in the early months, which pushes prices down in Tasmania and probably in Victoria. Because the model forces the dams back to the starting level at the end of each year (see below), the model's extra water would be used up within the year.
+
+**Group.** The starting level is a real-world condition: a measurable fact on the forecast date. The water-handling rules are model representation, not a market uncertainty. How operators really choose when to release water is behaviour, and it interacts with the bids (see below).
+
+**Persistence.**
+- *In the model:* the starting level repeats at each year boundary, so a wrong starting level can distort all three years. *(Confirmed Recycle behaviour, Blake, 18 December 2026; the consequence is my interpretation.)*
+- *In reality:* the effect should fade as inflows and releases overwrite it. The model can't show that.
+- The inflow side (a multi-year dry spell) is also cut off for the same reason. See Card 4.
+
+**What the model does today.**
+- AEMO supplies the maximum volume and the initial volume. The inventory calls AEMO's initial volume "an improvement candidate, not an agreed change" (H2, confirmed).
+- Maximum and minimum storage are represented. Water release restrictions are not, and some schemes are merged into one object (H4, confirmed).
+- Blake saw in the model that most hydro objects use a "Recycle" end effect. Some objects use Targets and others use Shadow Prices to pass the year-long water plan to the daily runs (confirmed, Blake's direct observation, 16 December 2026). Object-level details and penalty settings have not been written down.
+- Recycle forces the end volume to equal the start volume at each year boundary (confirmed, Blake, 18 December 2026). The medium-term (MT) plan is run one year at a time today.
+- *Potential fix (Blake):* run one 3-year MT plan instead. This is an idea to test, not agreed. The run-time cost is unknown, and so is whether it changes the end-of-horizon setting.
+- Hydro bidding is applied (confirmed, Blake, 18 December 2026). How the bids interact with the MT targets and decomposition is not understood. This is an area of investigation. It also does not match the inventory's assumption that hydro is dispatched by optimisation rather than by historical bids.
+- In plain words: "end effects" is what the model assumes about water left at the end of the horizon. "Decomposition" is how the year-long water plan guides the day-by-day runs. They are two separate settings.
+- Inflows are fixed and do not follow the weather year (confirmed). This is Card 4's issue.
+
+**Links to other items.**
+- *Weather and inflows (Card 4)* (confirmed): a dry year with the usual inflows leaves the dams fuller than reality. A wrong starting level and wrong inflows compound each other.
+- *New projects, including batteries (Card 6)* (my interpretation): hydro and batteries compete for the same evening hours. More batteries leave hydro less to do.
+- *Bidding (Card 7):* two things may decide when hydro releases: the water values and targets from the year-long plan, and the historical bid prices. Whether they agree, or one overrides the other, is unknown. *(My interpretation. A concern, not a finding.)* Card 7 still says hydro bidding is unverified. It has not been updated.
+- *Snowy 2.0 (Card 6, workbook I22):* its timing is outside the horizon in the current model, so it adds no uncertainty to today's runs. Blake rates it very important. It should not be modelled as a standalone pumped hydro. Its operation interacts with the broader hydro scheme. This is an area of investigation for when it enters a horizon.
+- The inventory's "pumped hydro is simpler, not a priority" statement covers existing pumped hydro. Snowy 2.0 is the exception, on Blake's point.
+
+**Where it touches PLEXOS.** The starting volume and the end and decomposition settings feed the model's water plan for each year. That plan sets how much hydro generates, and when.
+
+**Model issues attached.**
+1. *How current is AEMO's initial volume at the forecast start?* Unknown. If it is stale, that is a *mistake or data problem*. Observed levels may be better, but they must be mapped to the model's merged storages, and "total volume" differs from "usable water" (H2).
+2. *Recycle repeats the starting level every year.* A *settings choice*, now confirmed. Candidate fix: a 3-year MT plan. Which end-effect and decomposition each scheme uses is still to be written down. The documented Targets penalty is asymmetric, so targets may be systematically overshot.
+3. *Unmodelled release restrictions and merged schemes.* A *deliberate simplification*. Accept and disclose unless an effect on prices is shown.
+4. *Hydro bids against water values.* An *area of investigation*, not yet understood.
+5. *Snowy 2.0 as part of the broader scheme.* A *deliberate simplification*, but only once it enters the horizon. Treat it as a design question until then.
+
+**Evidence and its quality.**
+
+| Part | Evidence | Quality |
+|---|---|---|
+| Observed dam levels | Sources not yet investigated | Unknown. Added to the research list |
+| AEMO initial volume | Current model input | Known input, currency unknown |
+| Active water settings | Partly seen in the model (Blake) | Partial, untranscribed |
+| Effect on prices | Nothing tested | Unknown |
+
+**Rough effect on prices** (qualitative only, no numbers assigned).
+- *Average price:* a fuller start likely lowers prices in the hydro regions and an emptier start raises them. Because the starting level is repeated each year in the model, the effect may not fade as it would in reality. *(My interpretation, untested.)*
+- *Regional spreads:* hydro puts water into high-price hours, so more water probably flattens evening peaks and narrows spreads. *(My interpretation.)* How the water is managed over the year may matter as much as the starting level.
+- *Importance:* the workbook rates hydro "High" and logs it as an open gap (I18, Q13). Those ratings are provisional.
+
+**Candidate treatment** (a candidate only, no odds assigned).
+- Verify the active settings per scheme (Blake). Recycle is now confirmed.
+- Test a 3-year MT plan against year-by-year plans, once the bid and target interaction is understood.
+- Pin the starting level to the best measured figure, since it is a fact on the day. Source and mapping depend on the research task below.
+- Inflows come from Card 4's fix.
+- Disclose the unmodelled release restrictions and merged schemes.
+- A named "what if" on low and high starting storage is the fallback.
+
+**Open questions for this card.**
+- How do hydro bids interact with the MT targets and decomposition? *(Area of investigation, Blake.)*
+- *Research task:* find sources for observed dam levels and how they map to the model's storages. This is not yet investigated.
+- How long does a 3-year MT run take, and does it change the end-of-horizon setting? *(Later, if the fix is pursued.)*
+
+---
+
 ## Questions for Thomas (one list)
 
 **Purpose.** One place for the questions the item cards put to Thomas, so he can answer them together. Compiled on 18 December 2026 and trimmed after Blake's review the same day. Some answers come from an unverified LLM analysis of the bidding repo (reported by Blake, 18 December), marked "repo analysis". Questions answered, or better treated as checks or research, are listed at the end and are not for Thomas.
